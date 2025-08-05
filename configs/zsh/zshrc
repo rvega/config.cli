@@ -20,6 +20,8 @@ if ! zgen saved; then
     zgen save
 fi
 
+export LANG=en_US.UTF-8
+
 # Vim style key bindings
 bindkey -v
 bindkey "fd" vi-cmd-mode
@@ -98,7 +100,7 @@ export CLICOLOR_FORCE=1
 # alias open='xdg-open'
 
 # Macos weirdness of open command within tmux.
-alias open='reattach-to-user-namespace open'
+# alias open='reattach-to-user-namespace open'
 
 # Render a markdown file to html, you need to `pacman -S python-grip`
 alias md2html='grip -b' # Preview server
@@ -174,3 +176,8 @@ export MAKEFLAGS="-j$((NUMCPUS))"
 # When using pipenv, install dependencies in project dir
 export PIPENV_VENV_IN_PROJECT=1
 
+
+# Pyenv stuff
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"

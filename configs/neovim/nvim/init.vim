@@ -467,7 +467,7 @@ endfunction
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "" WIKI and markdown files
 
-let g:wiki_root = '/Users/Rafa/wiki'
+let g:wiki_root = '/Users/rvg/wiki'
 let g:wiki_link_target_type = 'wiki'
 let g:wiki_filetypes = ['wiki']
 

@@ -80,6 +80,7 @@ require("conform").formatters.stylua = {
 require("conform").setup({
     formatters_by_ft = {
         cpp = { "clang-format", lsp_format = "prefer" },
+        c = { "clang-format", lsp_format = "prefer" },
         json = { "prettierd" },
         javascript = { "prettierd" },
         html = { "prettierd" },
