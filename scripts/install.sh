@@ -11,8 +11,8 @@ if [[ "$OSTYPE" == "linux-gnu" ]]; then
 	paru -S git zsh wget ripgrep fd trash-cli fzf tree tmux tmuxp gitui neovim-remote neovim clang python luarocks lf 
         chsh -s /bin/zsh
 elif [[ "$OSTYPE" == "darwin"* ]]; then
-	brew install git zsh wget ripgrep fd macos-trash fzf tree tmux tmuxp gitui neovim-remote neovim clang-format python luarocks lf 
-	pip install --upgrade pynvim
+        brew install git zsh wget ripgrep fd macos-trash fzf tree tmux tmuxp gitui neovim-remote neovim clang-format python luarocks lf 
+        pip install --upgrade pynvim
 fi
 	
 git submodule update --init --recursive
@@ -32,8 +32,8 @@ ln -sf ~/Cli/configs/git/gitconfig ~/.gitconfig
 curl -fLo "${XDG_DATA_HOME:-$HOME/.local/share}"/nvim/site/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 mkdir -p ~/.config
 ln -fs ~/Cli/configs/neovim/nvim ~/.config/nvim
-ln -fs ~/Cli/configs/neovim/clang-format ~/.clang-format
-ln -fs ~/Cli/configs/neovim/php-cs-fixer.php ~/.php-cs-fixer.php
+# ln -sf ~/Cli/configs/clang-format /mnt/c/Users/admin/.clang-format  # WSL
+ln -fs ~/Cli/configs/clang-format ~/.clang-format
 nvim --headless +PlugInstall +qa 2>/dev/null 
 nvim --headless +PlugInstall +qa	
 

@@ -102,6 +102,9 @@ export CLICOLOR_FORCE=1
 # Macos weirdness of open command within tmux.
 # alias open='reattach-to-user-namespace open'
 
+# Windowz
+# alias open='explorer.exe'
+
 # Render a markdown file to html, you need to `pacman -S python-grip`
 alias md2html='grip -b' # Preview server
 alias md2html_export='grip --export' # Actually export a html file
@@ -174,10 +177,10 @@ export NUMCPUS=10
 export MAKEFLAGS="-j$((NUMCPUS))"
 
 # When using pipenv, install dependencies in project dir
-export PIPENV_VENV_IN_PROJECT=1
-
+# export PIPENV_VENV_IN_PROJECT=1
 
 # Pyenv stuff
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
+
