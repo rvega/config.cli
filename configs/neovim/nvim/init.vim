@@ -1,7 +1,7 @@
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Install plugins
-" 
+"
 
 call plug#begin()
 
@@ -23,7 +23,7 @@ Plug 'ibhagwan/fzf-lua'
 " Undo Tree
 Plug 'mbbill/undotree'
 
-" Distraction free mode  
+" Distraction free mode
 " :Goyo
 Plug 'junegunn/goyo.vim'
 
@@ -46,16 +46,16 @@ Plug 'junegunn/vim-easy-align'
 " save files with sudo
 "Plug 'lambdalisue/suda.vim'
 
-" Language server protocol. look at init.lua. 
+" Language server protocol. look at init.lua.
 Plug 'mason-org/mason.nvim'   " Installs external LSPs, formatters, etc.
-Plug 'neovim/nvim-lspconfig'  " This is neovim's LSP client. 
+Plug 'neovim/nvim-lspconfig'  " This is neovim's LSP client.
 Plug 'stevearc/conform.nvim'  " Sometimes LSP formatters are bad. This helps.
 
 
 """"
 " Better syntax highlighting
 " Look for other languages here https://github.com/sheerun/vim-polyglot
-" 
+"
 Plug 'justinmk/vim-syntax-extra'            " For C
 Plug 'vim-jp/vim-cpp'                       " CPP
 Plug 'jelera/vim-javascript-syntax'         " Javascript
@@ -92,14 +92,14 @@ call plug#end()
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Config
-" 
+"
 set encoding=utf-8
-filetype on
+:noh
 filetype plugin on
 filetype indent on
  set relativenumber
 " set number
-set ignorecase 
+set ignorecase
 set smartcase
 set shiftwidth=4
 set softtabstop=4
@@ -108,7 +108,7 @@ set clipboard^=unnamed,unnamedplus
 set linebreak
 set breakindent
 set showbreak=>>
-set textwidth=0 
+set textwidth=0
 set wrapmargin=0
 set hidden
 set scrolloff=10
@@ -122,7 +122,7 @@ set foldmethod=indent
 set foldlevelstart=99
 set foldminlines=0
 function! MyFoldText()
-    " blanks is the spaces in the beggining of the first folded line, to keep 
+    " blanks is the spaces in the beggining of the first folded line, to keep
     " indentation when folded.
     let nl = v:foldend - v:foldstart + 1
     let firstline = getline(v:foldstart)
@@ -140,14 +140,14 @@ set foldtext=MyFoldText()
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Colors
-" Config is in init.lua. 
+" Config is in init.lua.
  set termguicolors
  syntax enable
  set background=dark
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Settings particular to a file type 
+" Settings particular to a file type
 
 augroup c_ft
     autocmd!
@@ -172,7 +172,7 @@ augroup END
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Mappings
-" 
+"
 
 " Training wheels: Don't use backspace repeatedly, use <c-w> or <c-h>
 " inoremap <backspace> <nop>
@@ -183,7 +183,7 @@ nnoremap ll <nop>
 
 " Use spacebar as leader
 nnoremap <space> <nop>
-let mapleader=" " 
+let mapleader=" "
 
 " fd instead of escape. Also clear search highlight.
 nnoremap <esc> <nop>
@@ -194,7 +194,7 @@ noremap! fd <esc>:noh<cr>
 
 " I'm using the å character as a workaround for the ctrl+w shortcut in
 " windows.
-noremap! å <c-w>
+" noremap! å <c-w>
 
 " Ctrl backspace deletes one word in insert mode
 " noremap! <c-backspace> bbb
@@ -203,14 +203,14 @@ noremap! å <c-w>
 " Ctrl+v is normally visual block mode, change to leader+v
 noremap <leader>v <C-v>
 
-" Paste and indent 
+" Paste and indent
 noremap p p=gb
 
-" expand {<cr> and {<space> in insert mode 
+" expand {<cr> and {<space> in insert mode
 inoremap {<cr> {<cr>}<esc>O
 inoremap (<cr> (<cr>)<esc>O
 inoremap [<cr> [<cr>]<esc>O
-inoremap {<space> { }<esc>hi 
+inoremap {<space> { }<esc>hi
 inoremap (<space> ( )<esc>hi
 inoremap [<space> [ ]<esc>hi
 
@@ -242,7 +242,7 @@ nnoremap [] k$][%?}<CR>
 
 " Increment and decrement numbers
 nnoremap <leader>a <c-a>
-nnoremap <leader>x <c-x> 
+nnoremap <leader>x <c-x>
 vnoremap g<leader>a g<c-a>
 vnoremap g<leader>x g<c-x>
 
@@ -280,8 +280,8 @@ nmap ga <Plug>(EasyAlign)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Ctags
 "
-" Generate tags manually, externally, with something like 
-" `ctags --recurse --languages=c --languages=c++ ./` 
+" Generate tags manually, externally, with something like
+" `ctags --recurse --languages=c --languages=c++ ./`
 "
 " Or, see the automatic git hooks I set up for this in
 " ~/Config/git/gittemplate/hooks
@@ -310,7 +310,7 @@ nnoremap <silent> ]T :tlast<CR>
 " Autocompletion
 
 " Completion case sensitive, other things like search in file stay case
-" insensitive. 
+" insensitive.
 au InsertEnter * set noignorecase
 au InsertLeave * set ignorecase
 
@@ -341,24 +341,11 @@ nnoremap <leader>z :UndotreeToggle<cr>
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Search Replace
-" Select fzf results with tab or with alt+a (and then enter), to put
+" Select fzf results with tab or with ctrl-a, ctrl-a (and then enter), to put
 " them in the quickfix list.  Then, for example, replace all occurrences...
 
-" Replace in many files. Put stuff in the quicklist fzf and then do 
-"   :Replace search_str replace_str
-function! ReplaceFn( ... )
-    " With confirmation before replace: 
-    let cmd = 'cfdo %s/' . a:1 . '/' . a:2 . '/gc | update'
-
-    " Without confirmation for each replace, just do it:
-    "let cmd = 'cfdo %s/' . a:1 . '/' . a:2 . '/g | update'
-
-    execute cmd
-    "echo cmd
-    "cfdo %s/search_string/replace_string/g | update
-endfunction
-command! -bang -nargs=+ Replace call ReplaceFn(<f-args>)
-nmap <leader>re :Replace searchThis replaceWithThis 
+" Replace in many files. Put stuff in the quicklist fzf and then do <leader>re:
+nnoremap <leader>re :cfdo %s/search/replace/gc \| update
 
 " Or, without the fzf picker:
 " :SearchReplace search_this replace_with_this *.cpp\ *.h
@@ -375,7 +362,7 @@ nmap <leader>sr :SearchReplace searchThis replaceWithThis *.cpp\ *.h
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Jump between c and h (companion) files.
-" 
+"
 " See :h fswitchlocs to add directories for finding sources.
 
 nnoremap <leader>h :call FSwitch('%', '')<cr>
@@ -391,8 +378,8 @@ au! BufEnter *.html let b:fswitchdst = 'ts' | let b:fswitchlocs = './'
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Compile stuff. 
-" When :make is called, the makeprg below is executed. 
+" Compile stuff.
+" When :make is called, the makeprg below is executed.
 " Then, the error messages from the compiler are parsed by errorformat and put
 " in the quickfix. Sometimes, external processing of the error messages is
 " needed, for example, ansi2txt removes hard to parse error escape codes:
@@ -402,24 +389,42 @@ au! BufEnter *.html let b:fswitchdst = 'ts' | let b:fswitchlocs = './'
 
 
 """
-" Todo: explore the following to parse and display messages as they are 
+" Todo: explore the following to parse and display messages as they are
 " generated, asynchronously.
 " https://github.com/tpope/vim-dispatch
 " https://stackoverflow.com/questions/21592167/cmake-can-i-filter-compiler-output-through-another-program
 " https://phelipetls.github.io/posts/async-make-in-nvim-with-lua/
 
 """
+" For msvc + cmake:
+
+"let &makeprg = "cd build/Qt_6_8_3_for_macOS-Debug && ninja \\\| ansi2txt"
+"let &errorformat = '
+"    \%f:%l:%c: %trror: %m,
+"    \%f:%l:%c: %tarning: %m,
+"    \%f:%l:%c: %tote: %m,
+"    \%f:%l:%c: %m,
+"    \clang++: %trror: %m,
+"    \%+Eninja: build stopped: subcommand failed.,
+"    \%-G%.%#'                " -G ignores everything else
+"    "\%+Ininja: no work to do.,
+
+
+"""""
 " For clang + cmake:
-let &makeprg = "cd build/Qt_6_8_3_for_macOS-Debug && ninja \\\| ansi2txt"
-let &errorformat = ' 
-    \%f:%l:%c: %trror: %m,  
-    \%f:%l:%c: %tarning: %m, 
-    \%f:%l:%c: %tote: %m,  
-    \%f:%l:%c: %m,        
+
+"let &makeprg = "cd build/target-gcc-debug && ninja"
+let &makeprg = "cd build/host-clang && ninja"
+"let &makeprg = "cd build && ninja"
+let &errorformat = '
+    \%f:%l:%c: %trror: %m,
+    \%f:%l:%c: %tarning: %m,
+    \%f:%l:%c: %tote: %m,
+    \%f:%l:%c: %m,
     \clang++: %trror: %m,
     \%+Eninja: build stopped: subcommand failed.,
     \%-G%.%#'                " -G ignores everything else
-    "\%+Ininja: no work to do.,        
+    "\%+Ininja: no work to do.,
 
 " Open qflist after compiling
 function PostMake()
@@ -436,14 +441,14 @@ autocmd QuickfixCmdPost * call PostMake()
 nnoremap <leader>b :make<cr>
 
 " Post processing for error messages can also happen here. This is not
-" working. Here's an example that should work: 
+" working. Here's an example that should work:
 " https://github.com/tpope/vim-fireplace/blob/5e66509599de92550762cf2681338fc4cd1e71cf/plugin/fireplace.vim#L17-L20
 "function MakeErrorsPost()
 "   let qflist = getqflist()
 "   for i in qflist
-"       echo bufname(i.bufnr) 
+"       echo bufname(i.bufnr)
 "       e main.cpp
-"       let i.filename = "main.cpp"  
+"       let i.filename = "main.cpp"
 "   endfor
 "   call setqflist(qflist)
 "   copen
@@ -482,12 +487,12 @@ endfun
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "" WIKI and markdown files
 
+"let g:wiki_root = 'c:/Users/admin/Rafa/wiki'
+"let g:wiki_filetypes = ['md'] " On Linux and Windoze, md filetype.
+
 let g:wiki_root = '/Users/rvg/wiki'
-let g:wiki_link_target_type = 'wiki'
-let g:wiki_root = 'c:/Users/admin/Rafa/wiki'
-let g:wiki_filetypes = ['md']
 "let g:wiki_filetypes = ['wiki']  " On macos, must be wiki, weird.
-"let g:wiki_root = '/Users/Rafa/wiki'
+let g:wiki_filetypes = ['md']  " On macos, must be wiki, weird.
 
 let g:markdown_folding = 1
 
@@ -501,7 +506,7 @@ function! MarkdownConfig()
   call WordProcessorMode()
   setlocal softtabstop=3
   setlocal shiftwidth=3
-  setlocal conceallevel=1
+  setlocal conceallevel=0
   inoremap <buffer> [<space> * [ ]<space>
   :ListsEnable
 endfunction
@@ -547,14 +552,14 @@ augroup END
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Ask for sudo password
-" 
+"
 "cnoremap ee e uda://%
 cnoremap ww w suda://%
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Integration with tmux
-" 
+"
 
 let g:tmux_navigator_no_mappings = 2
 nnoremap <silent> <c-a>h :TmuxNavigateLeft<cr>
@@ -564,9 +569,9 @@ nnoremap <silent> <c-a>l :TmuxNavigateRight<cr>
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Use TMUX clipboard instead of X11 clipboard. 
+" Use TMUX clipboard instead of X11 clipboard.
 " This is useful for remote ssh+tmux sessions.
-" 
+"
 " Use this only in remote machines. It breaks linewise pasting as described
 " in https://github.com/roxma/vim-tmux-clipboard/issues/4 but it's still
 " useful for remote ssh+tmux sessions.
@@ -610,10 +615,10 @@ nnoremap <silent> <c-a>l :TmuxNavigateRight<cr>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "  Macros
-" 
+"
 
 " Fix Black rooster audio style doxygen code blocks.
-" let @p = '^v%:s/\t//gv%kj:s/^/ * /gxwlh%XXv%>fdd2w=ip' 
+" let @p = '^v%:s/\t//gv%kj:s/^/ * /gxwlh%XXv%>fdd2w=ip'
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -623,7 +628,7 @@ nnoremap <silent> <c-a>l :TmuxNavigateRight<cr>
 " remote debugger (docker containers for example).
 " packadd vdebug
 
-  " call minpac#add('vim-vdebug/vdebug', {'type': 'opt'}) 
+  " call minpac#add('vim-vdebug/vdebug', {'type': 'opt'})
 
 " let g:vdebug_options = {
 " \   'path_maps': {

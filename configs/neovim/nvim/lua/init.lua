@@ -9,6 +9,11 @@ require("mason").setup()
 -- fzf-lua is a picker, searcher, etc.
 
 require("fzf-lua").setup({
+    keymap = {
+        fzf = {
+            ["ctrl-a"] = "toggle-all"
+        }
+    },
     files = {
         rg_opts = [[--color=never --hidden --files --follow -g "!.git" -g "!.cache"]],
     },
@@ -33,22 +38,29 @@ vim.keymap.set("n", "<leader>T", function()
     })
 end, { noremap = true })
 
--- <leader>R grep in ALL files
-vim.keymap.set("n", "<leader>R", function()
-    require("fzf-lua").grep({
-        no_ignore = true,
-    })
-end, { noremap = true })
 
--- <leader>r grep in files
-vim.keymap.set("n", "<leader>r", function()
+-- <leader>r grep in files. I'm doing this as a command so that we end up with search history in the command history.
+vim.api.nvim_create_user_command('Search', function(args)
+    search_str = args.args
     require("fzf-lua").grep({
         no_ignore = false,
+        search = search_str
     })
-end, { noremap = true })
+end, {nargs=1, bang=true})
+vim.keymap.set("n", "<leader>r", ":Search ", { noremap = true })
+
+-- <leader>R grep in ALL files
+vim.api.nvim_create_user_command('SearchAll', function(args)
+    search_str = args.args
+    require("fzf-lua").grep({
+        no_ignore = true,
+        search = search_str
+    })
+end, {nargs=1, bang=true})
+vim.keymap.set("n", "<leader>R", ":SearchAll ", { noremap = true })
 
 -- <leader>* search current word
-vim.keymap.set("n", "<leader>*", require("fzf-lua").grep_cword, { noremap = true })
+vim.keymap.set("n", "<leader>*", "yiw:Search <C-r>+<cr>", { noremap = true })
 
 -- <leader>l buffers
 vim.keymap.set("n", "<leader>l", require("fzf-lua").buffers, { noremap = true })
@@ -94,6 +106,7 @@ require("conform").setup({
         markdown = { "prettierd" },
         lua = { "stylua" },
         qml = { "qmlformat" },
+        -- cmake = { "cmake_format" },
     },
 })
 
@@ -116,7 +129,7 @@ vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 
 -- Some stuff I should use:
 -- In normal mode:
---   jump to declarations: ctrl-] ctrl-w-] 
+--   jump to declarations: ctrl-] ctrl-w-]
 --   :tag <thingToSearch>
 --   References: grr
 --   Implementation: gri
@@ -136,6 +149,7 @@ vim.lsp.config("qmlls", {
 })
 
 vim.keymap.set("n", "<leader>e", vim.diagnostic.setloclist)
+vim.keymap.set('n', '<leader>w', '<cmd>lua vim.diagnostic.open_float()<cr>')
 
 ---- Hide all semantic highlights.
 --for _, group in ipairs(vim.fn.getcompletion("@lsp", "highlight")) do

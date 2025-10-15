@@ -1,6 +1,6 @@
 [user]
-  name = Rafael Vega
-  email = contacto@rafaelvega.co
+	name = Rafael Vega
+	email = rafael.vega@ms-gmbh.de
 
 [credential]
   helper = cache --timeout=3600
