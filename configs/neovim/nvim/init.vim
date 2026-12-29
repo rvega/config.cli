@@ -1,7 +1,8 @@
 
+
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Install plugins
-" 
+"
 
 call plug#begin()
 
@@ -19,9 +20,6 @@ Plug 'christoomey/vim-tmux-navigator'
 
 " Fuzzy finder, file picker, etc.
 Plug 'ibhagwan/fzf-lua'
-
-" Undo Tree
-Plug 'simnalamburt/vim-mundo'
 
 " Distraction free mode  
 " :Goyo
@@ -61,7 +59,7 @@ Plug 'vim-jp/vim-cpp'                       " CPP
 Plug 'jelera/vim-javascript-syntax'         " Javascript
 Plug 'amadeus/vim-xml'                      " XML
 Plug 'StanAngeloff/php.vim'                 " php
-Plug 'git@github.com:peterhoeg/vim-qml.git' " QML
+Plug 'peterhoeg/vim-qml'                    " QML
 Plug 'vim-python/python-syntax'             " Python
 
 """"
@@ -118,6 +116,7 @@ set laststatus=4  " Do not show status line, use horizontal line as pane separat
 set signcolumn=yes
 set exrc
 
+" customize folded lines message.
 set foldmethod=indent
 set foldlevelstart=99
 set foldminlines=0
@@ -149,14 +148,42 @@ set foldtext=MyFoldText()
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Settings particular to a file type 
 
+" Fold C/C++ at doxygen groups (@{ ... @}), with indent folds inside them.
+function! DoxyFold(lnum)
+    " Recompute group depths only when the buffer changes.
+    if get(b:, 'doxy_tick', -1) != b:changedtick
+        let b:doxy_tick = b:changedtick
+        let b:doxy_levels = []
+        let depth = 0
+        for line in getline(1, '$')
+            if line =~# '[@\\]{'
+                let depth += 1
+                call add(b:doxy_levels, '>' . depth)
+            elseif line =~# '[@\\]}' && depth > 0
+                call add(b:doxy_levels, '<' . depth)
+                let depth -= 1
+            else
+                call add(b:doxy_levels, depth)
+            endif
+        endfor
+    endif
+    let level = b:doxy_levels[a:lnum - 1]
+    if type(level) == v:t_string
+        return level
+    endif
+    return getline(a:lnum) =~# '^\s*$' ? -1 : level + indent(a:lnum) / shiftwidth()
+endfunction
+
 augroup c_ft
     autocmd!
-    " autocmd BufEnter *.h :setlocal filetype=c
+    autocmd BufEnter *.h :setlocal filetype=c
+    autocmd FileType c setlocal foldmethod=expr foldexpr=DoxyFold(v:lnum)
 augroup END
 
 augroup cpp_ft
     autocmd!
     "autocmd FileType cpp :setlocal foldmethod=syntax
+    autocmd FileType c setlocal foldmethod=expr foldexpr=DoxyFold(v:lnum)
 augroup END
 
 augroup php_ft
@@ -223,18 +250,12 @@ nnoremap <leader>d :Bdelete<cr>
 " Close file / window
 nnoremap <leader>q :q<cr>
 
-" Folds
-" Disabling this. Use zR, zr, zM, zm instead. (z reduce and z more)
-" nnoremap z0 :set foldlevel=99<cr>
-" nnoremap z1 :set foldlevel=0<cr>
-" nnoremap z2 :set foldlevel=1<cr>
-" nnoremap z3 :set foldlevel=2<cr>
-
+" Moved to init.lua. Better with LSP.
 " Jump to sections (functions) with [], ][, [[ and ]]. See :h []
-nnoremap [[ ?{<CR>w99[{(
-nnoremap ]] ][j/{<CR>(
-nnoremap ][ /}<CR>b99]}
-nnoremap [] k$][%?}<CR>
+"nnoremap [[ ?{<CR>w99[{(
+"nnoremap ]] ][j/{<CR>(
+"nnoremap ][ /}<CR>b99]}
+"nnoremap [] k$][%?}<CR>
 
 " Increment and decrement numbers
 nnoremap <leader>a <c-a>
@@ -246,7 +267,7 @@ vnoremap g<leader>x g<c-x>
 " foo = 'a b c d'
 " into
 " foo = ['a', 'b', 'c', 'd']
-nnoremap <leader>s F'i<return><esc>A<return><esc>kV:s/ /', '/g<return>I[<esc>A]<esc>kJ:noh<return>
+"nnoremap <leader>s F'i<return><esc>A<return><esc>kV:s/ /', '/g<return>I[<esc>A]<esc>kJ:noh<return>
 
 " Surround a word in C++ comments. Useful for parameter names in functions.
 nnoremap gciw <right>bi/* <esc>ea */<esc>
@@ -293,7 +314,8 @@ set tags=./tags,tags
 " If you want to index external libraries, for example Qt:
 "   cd ~/Qt/6.8.3/Src
 "   ctags --recurse --languages=c --languages=c++ ./
-set tags+=/Users/rvg/Qt/6.8.3/Src/tags
+
+"set tags+=/Users/rvg/Qt/6.8.3/Src/tags
 
 
 nnoremap <silent> [t :tprevious<CR>
@@ -332,8 +354,11 @@ set completeopt=menu,longest
 "
 set undofile
 autocmd BufWritePre /tmp/* setlocal noundofile
-nnoremap <leader>z :MundoToggle<cr>
-let g:mundo_auto_preview_delay = 1000
+
+" Built-in undo tree viewer (Neovim 0.12+). :Undotree toggles the window;
+" moving the cursor inside it moves the buffer to that undo state.
+packadd nvim.undotree
+nnoremap <leader>z :Undotree<cr>
 
 
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -407,7 +432,8 @@ au! BufEnter *.html let b:fswitchdst = 'ts' | let b:fswitchlocs = './'
 
 """
 " For clang + cmake:
-let &makeprg = "cd build/Qt_6_8_3_for_macOS-Debug && ninja \\\| ansi2txt"
+"let &makeprg = "cd build/Qt_6_8_3_for_macOS-Debug && ninja \\\| ansi2txt"
+let &makeprg = "cd build/ && ninja \\\| ansi2txt"
 let &errorformat = ' 
     \%f:%l:%c: %trror: %m,  
     \%f:%l:%c: %tarning: %m, 

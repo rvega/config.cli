@@ -20,6 +20,12 @@ if ! zgen saved; then
     zgen save
 fi
 
+# Limit of simultaneous files open. Big number.
+ulimit -n 8192
+
+# English
+export LANG=en_GB.UTF-8
+
 # Vim style key bindings
 bindkey -v
 bindkey "fd" vi-cmd-mode
@@ -71,7 +77,8 @@ bindkey "ç" fzf-cd-widget        # Alt+c in Macos.
 # LOCAL_BIN="${HOME}/.local/bin" 
 # COMPOSER_BIN="${HOME}/.config/composer/vendor/bin"
 # PIP_BIN="/home/rvg/.local/bin"
-export PATH=$PATH:${SNAP_BIN}:${LOCAL_BIN}:${BUILDROOT_BIN}:${COMPOSER_BIN}:${PIP_BIN}
+KICAD_BIN="/Applications/KiCad/KiCad.app/Contents/MacOS"
+export PATH=$PATH:${SNAP_BIN}:${LOCAL_BIN}:${BUILDROOT_BIN}:${COMPOSER_BIN}:${PIP_BIN}:${KICAD_BIN}
 
 # Training wheels for <alt>-c
 # alias cd="echo 'Use <alt>-c instead of cd!' && cd "
@@ -97,8 +104,8 @@ export CLICOLOR_FORCE=1
 # Alias for gnome-open
 # alias open='xdg-open'
 
-# Macos weirdness of open command within tmux.
-alias open='reattach-to-user-namespace open'
+# Macos weirdness of open command within tmux. Not needed anymore it seems.
+# alias open='reattach-to-user-namespace open'
 
 # Render a markdown file to html, you need to `pacman -S python-grip`
 alias md2html='grip -b' # Preview server
@@ -139,7 +146,7 @@ alias l='ls'
 
 # Find hidden files and follow simlinks
 function fnd () {
-  fd -H -L $1
+  fd -u -H -L $1
 }
 
 # Tree
@@ -179,3 +186,13 @@ export MAKEFLAGS="-j$((NUMCPUS))"
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+PATH="/Users/rvg/perl5/bin${PATH:+:${PATH}}"; export PATH;
+PERL5LIB="/Users/rvg/perl5/lib/perl5${PERL5LIB:+:${PERL5LIB}}"; export PERL5LIB;
+PERL_LOCAL_LIB_ROOT="/Users/rvg/perl5${PERL_LOCAL_LIB_ROOT:+:${PERL_LOCAL_LIB_ROOT}}"; export PERL_LOCAL_LIB_ROOT;
+PERL_MB_OPT="--install_base \"/Users/rvg/perl5\""; export PERL_MB_OPT;
+PERL_MM_OPT="INSTALL_BASE=/Users/rvg/perl5"; export PERL_MM_OPT;
